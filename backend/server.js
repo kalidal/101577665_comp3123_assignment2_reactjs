@@ -30,9 +30,11 @@ app.use(morgan("combined", {
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 app.get("/health", (_req, res) => {
-  res.status(200).json({
-    status: "ok",
-    database: mongoose.connection.readyState === 1 ? "connected" : "disconnected",
+  const databaseConnected = mongoose.connection.readyState === 1;
+
+  res.status(databaseConnected ? 200 : 503).json({
+    status: databaseConnected ? "ok" : "unhealthy",
+    database: databaseConnected ? "connected" : "disconnected",
     timestamp: new Date().toISOString()
   });
 });

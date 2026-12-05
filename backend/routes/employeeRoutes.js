@@ -25,8 +25,14 @@ router.get("/employees/search",
 
 router.get("/employees", controller.listEmployees);
 
-router.post("/employees", upload.single("profile_picture"), employeeRules, validate, controller.createEmployee);
-
+router.post(
+  "/employees",
+  upload.single("profile_picture"),
+  upload.verifyImage,
+  employeeRules,
+  validate,
+  controller.createEmployee
+);
 router.get("/employees/:eid",
   param("eid").isMongoId().withMessage("Invalid employee ID."),
   validate, controller.getEmployee
@@ -35,6 +41,7 @@ router.get("/employees/:eid",
 router.put("/employees/:eid",
   param("eid").isMongoId().withMessage("Invalid employee ID."),
   upload.single("profile_picture"),
+  upload.verifyImage,
   body("first_name").optional().trim().isLength({ min: 1, max: 50 }).withMessage("First name must be 1–50 characters."),
   body("last_name").optional().trim().isLength({ min: 1, max: 50 }).withMessage("Last name must be 1–50 characters."),
   body("email").optional().trim().isEmail().withMessage("Enter a valid employee email."),
