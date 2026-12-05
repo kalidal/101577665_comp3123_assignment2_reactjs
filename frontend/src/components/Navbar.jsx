@@ -13,7 +13,7 @@ export default function Navbar() {
   return (
     <nav className="navbar navbar-expand-lg navbar-dark app-nav">
       <div className="container">
-        <Link className="navbar-brand fw-bold" to={user ? "/employees" : "/login"}>PeopleDesk</Link>
+        <Link className="navbar-brand fw-bold" to={user ? "/employees" : "/login"}>PeopleOps</Link>
         <div className="d-flex align-items-center gap-3">
           {user && <>
             <span className="text-white-50 small">Signed in as {user.username}</span>
